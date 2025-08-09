@@ -1,0 +1,11 @@
+services:
+  linear-webhook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: linear-webhook
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    restart: unless-stopped
